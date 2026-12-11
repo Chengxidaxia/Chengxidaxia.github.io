@@ -267,6 +267,11 @@ a:hover { color: var(--violet-deep); }
   text-wrap: pretty;
 }
 
+/* 分页 hero 若带按钮，跟标题一起左对齐（首页居中） */
+.hero--page .hero__actions {
+  justify-content: flex-start;
+}
+
 .crumbs {
   display: flex;
   align-items: center;
