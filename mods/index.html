@@ -1,61 +1,110 @@
 <!DOCTYPE html>
-<html> 
+<html lang="zh-CN">
 <head>
-	<meta charset="utf-8">
-	<meta name="viewport" content="width=device-width, initial-scale=1">
-	<meta name="generator" content="RocketCake">
-               <link rel="icon" href="/rc_images/pack.png" type="image/png">	<title>&#22478;&#35199;&#22823;&#20384;</title>
-	<link rel="stylesheet" type="text/css" href="../mods/index_html.css?h=d8fcd0f3">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>模组 · 城西大侠</title>
+<meta name="description" content="mcr 开发出的 Minecraft 模组 — 适配 1.21.4 / NeoForge，直接下载 jar。">
+<meta name="theme-color" content="#F0EEEA">
+<link rel="icon" href="../assets/pack.png" type="image/png">
+<link rel="apple-touch-icon" href="../assets/pack.png">
+<link rel="stylesheet" href="../assets/style.css">
 </head>
-<body>
-<div class="textstyle1">
-<div id="container_65c7c3f5"><div id="container_65c7c3f5_padding" ><div class="textstyle1"><div id="container_4dd2eac8"><div class="textstyle1"><span class="textstyle2"><br/><br/><br/><br/><br/><br/><br/><br/><br/></span><div id="container_2ee72f7e"><div id="container_2ee72f7e_padding" ><div class="textstyle1">  <span class="textstyle3">Mods</span>
-</div>
-</div></div></div>
-</div><div id="container_62a4ca17"><div class="textstyle4">  <div id="text_3a41f573">
-    <div class="textstyle1">
-      <span class="textstyle5">&#26469;&#29609;&#29609;&#25105;&#20570;&#30340;&#27169;&#32452;&#21543;!</span>
-      </div>
-    </div>
-</div>
-</div><div id="container_5531188a"><div class="textstyle1">  <div id="text_1e714477">
-    <div class="textstyle4">
-      <span class="textstyle6">1.21.4,neoforge</span>
-      </div>
-    </div>
-  <span class="textstyle7"><br/><br/><br/></span>
-</div>
-<div class="textstyle4"><input name="Button1" type="button" value="&#25105;&#35201;&#19979;&#36733;" title=""  id="button_5775fb" >
-<select name="ComboBox1" title=""  id="combo_4e2dc648" >
-<option value="xphealth-1.1.0-neoforge-1.21.4.jar" selected="selected">&#32463;&#39564;&#21363;&#34880;1.1.0</option>
-<option value="hand_block_down-1.0.0-neoforge-1.21.4.jar">&#25163;&#20013;&#21363;&#22320;1.0.0</option>
-<option value="tpport-1.0.0-neoforge-1.21.4.jar">Tpport1.0.0</option>
-</select>
-</div>
-<div class="textstyle1">  <span class="textstyle8"><br/><br/></span>
-</div>
-</div><div id="container_518a40e6"><div class="textstyle1"><span class="textstyle7"><br/><br/></span><span class="textstyle7"><br/></span><span class="textstyle8"><br/></span></div>
-</div></div>
-<div style="clear:both"></div></div></div><span class="textstyle9"><br/><br/><br/><br/></span><span class="textstyle10"><br/></span>  </div>
-<div class="textstyle4">
-<script type="text/javascript">
-const button = document.getElementById('button_5775fb');
-const comboBox = document.getElementById('combo_4e2dc648');
+<body class="page">
 
-// 添加按钮点击事件监听器
-button.addEventListener('click', () => {
-    // 获取当前选中的值
-    const selectedValue = comboBox.value;
-    
-    // 获取当前选中的文本
-    const selectedText = comboBox.options[comboBox.selectedIndex].text;
-    
-    // 输出结果（实际应用中可替换为需要的操作）
-    console.log("选中的值:", selectedValue);
-    console.log("选中的文本:", selectedText);
-    
-    // 示例：在新标签页打开选中的链接
-    window.open(selectedValue, '_blank');
-});</script>  </div>
+<header class="topbar">
+  <div class="container topbar__inner">
+    <a class="brand" href="../index.html">
+      <span class="brand__name">城西大侠</span>
+      <span class="brand__latin">Chengxidaxia</span>
+    </a>
+    <nav class="nav" aria-label="主导航">
+      <a href="../index.html">首页</a>
+      <a href="../MITH/index.html">MITH</a>
+      <a href="index.html" aria-current="page">模组</a>
+      <a href="../game/index.html">游戏</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero hero--page">
+    <div class="container hero__inner">
+      <nav class="crumbs" aria-label="面包屑">
+        <a href="../index.html">首页</a>
+        <span aria-hidden="true">/</span>
+        <span>模组</span>
+      </nav>
+      <p class="eyebrow">Minecraft Mods</p>
+      <h1 class="hero__title">Mods</h1>
+      <p class="hero__lede">来玩玩我做的模组吧！三个都在下面，点一下就下。</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="meta-bar">
+        <span>Minecraft <b>1.21.4</b></span>
+        <span>Loader <b>NeoForge</b></span>
+        <span>共 <b>3</b> 个模组</span>
+      </div>
+
+      <div class="section-head">
+        <div>
+          <p class="section-head__label">Files</p>
+          <h2 class="section-head__title">模组列表</h2>
+        </div>
+        <p class="section-head__note">jar 直接放进 <code>mods</code> 文件夹即可。</p>
+      </div>
+
+      <div class="dls">
+        <a class="dl" href="xphealth-1.1.0-neoforge-1.21.4.jar" download>
+          <span class="dl__icon" aria-hidden="true">↓</span>
+          <span class="dl__body">
+            <strong>经验即血 <span class="dl__ver">1.1.0</span></strong>
+            <small>xphealth-1.1.0-neoforge-1.21.4.jar</small>
+          </span>
+          <span class="dl__size">≈ 11 KB</span>
+        </a>
+
+        <a class="dl" href="hand_block_down-1.0.0-neoforge-1.21.4.jar" download>
+          <span class="dl__icon" aria-hidden="true">↓</span>
+          <span class="dl__body">
+            <strong>手中即地 <span class="dl__ver">1.0.0</span></strong>
+            <small>hand_block_down-1.0.0-neoforge-1.21.4.jar</small>
+          </span>
+          <span class="dl__size">≈ 10 KB</span>
+        </a>
+
+        <a class="dl" href="tpport-1.0.0-neoforge-1.21.4.jar" download>
+          <span class="dl__icon" aria-hidden="true">↓</span>
+          <span class="dl__body">
+            <strong>Tpport <span class="dl__ver">1.0.0</span></strong>
+            <small>tpport-1.0.0-neoforge-1.21.4.jar</small>
+          </span>
+          <span class="dl__size">≈ 13 KB</span>
+        </a>
+      </div>
+
+      <p class="note" style="margin-top:1.6rem">
+        三个模组都只针对 <strong>1.21.4 + NeoForge</strong> 编译，Forge / Fabric 上不能直接用。
+        下载后丢进游戏目录里的 <code>mods</code> 文件夹，重启游戏即可。
+      </p>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container footer__inner">
+    <span>&copy; 2026 城西大侠 · Chengxidaxia</span>
+    <div class="footer__links">
+      <a href="../index.html">返回首页</a>
+      <a href="../MITH/index.html">MITH</a>
+      <a href="../game/index.html">游戏</a>
+      <a href="https://github.com/Chengxidaxia" target="_blank" rel="noopener noreferrer">GitHub</a>
+    </div>
+  </div>
+</footer>
+
 </body>
 </html>
