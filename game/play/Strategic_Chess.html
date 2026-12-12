@@ -6,21 +6,24 @@
 <title>智斗棋 · Canvas 版</title>
 <style>
 /* ============================================================
-   智斗棋 · Canvas 2D 版
-   渲染：Canvas（含 DPR 适配、分裂/诞生动画）
-   逻辑：按 APK（Collapse / Color Wars）真实机制复刻
+   智斗棋 · Canvas 2D 版（浅色主题）
+   网页背景 = 当前轮到方的颜色；棋盘为浅色棋盘
    ============================================================ */
 *, *::before, *::after { box-sizing: border-box; }
 
 :root {
-  color-scheme: dark;
-  --bg: #10181f;
-  --panel: #1a2833;
-  --panel-2: #21323f;
-  --line: #31495a;
-  --ink: #edf3f7;
-  --ink-dim: #9fb4c3;
-  --accent: #8c87e0;
+  color-scheme: light;
+  --page: #F2EDE6;          /* 中性底色（开局/结束时） */
+  --card: rgba(255, 255, 255, 0.94);
+  --card-2: rgba(255, 255, 255, 0.72);
+  --line: rgba(40, 30, 50, 0.12);
+  --ink: #2A2233;
+  --ink-dim: #6B6076;
+  --accent: #7A6BE8;
+  --red: #FF5F57;
+  --blue: #03C2EF;
+  --green: #76CA3D;
+  --yellow: #FFBF2F;
 }
 
 html, body { min-height: 100%; }
@@ -28,12 +31,13 @@ html, body { min-height: 100%; }
 body {
   margin: 0;
   padding: clamp(0.75rem, 2.5vw, 2rem);
-  background: radial-gradient(1100px 520px at 50% -12%, #1e303e, var(--bg) 72%);
+  background-color: var(--page);
   color: var(--ink);
   font-family: "Bahnschrift", "Segoe UI", system-ui, sans-serif;
   display: flex;
   justify-content: center;
   align-items: flex-start;
+  transition: background-color 0.45s ease;
 }
 
 button, select, input { font: inherit; }
@@ -59,15 +63,16 @@ button { cursor: pointer; }
 }
 .head p { margin: 0.2rem 0 0; color: var(--ink-dim); font-size: 0.9rem; }
 .back {
-  color: var(--ink-dim);
+  color: var(--ink);
   text-decoration: none;
   font-size: 0.9rem;
   padding: 0.4rem 0.8rem;
   border: 1px solid var(--line);
   border-radius: 999px;
-  transition: color 0.15s, border-color 0.15s;
+  background: var(--card-2);
+  transition: border-color 0.15s, background 0.15s;
 }
-.back:hover { color: var(--ink); border-color: var(--accent); }
+.back:hover { border-color: var(--accent); background: #fff; }
 
 /* ---------- 控制条 ---------- */
 .bar {
@@ -75,15 +80,16 @@ button { cursor: pointer; }
   flex-wrap: wrap;
   align-items: center;
   gap: 0.6rem 1rem;
-  background: var(--panel);
+  background: var(--card);
   border: 1px solid var(--line);
   border-radius: 1.2rem;
   padding: 0.75rem 1.1rem;
   margin-bottom: 0.75rem;
+  box-shadow: 0 2px 10px rgba(40, 30, 50, 0.06);
 }
 .bar label { display: inline-flex; align-items: center; gap: 0.45rem; color: var(--ink-dim); font-size: 0.9rem; }
 .bar select {
-  background: var(--panel-2);
+  background: #fff;
   color: var(--ink);
   border: 1px solid var(--line);
   border-radius: 999px;
@@ -91,31 +97,32 @@ button { cursor: pointer; }
 }
 .btn {
   background: var(--accent);
-  color: #12101f;
+  color: #fff;
   border: 0;
   border-radius: 999px;
   padding: 0.45rem 1.1rem;
   font-weight: 700;
   transition: filter 0.15s, transform 0.1s;
 }
-.btn:hover { filter: brightness(1.12); }
+.btn:hover { filter: brightness(1.08); }
 .btn:active { transform: translateY(2px); }
-.btn--ghost { background: transparent; color: var(--ink-dim); border: 1px solid var(--line); }
+.btn--ghost { background: #fff; color: var(--ink-dim); border: 1px solid var(--line); }
 .btn--ghost[aria-pressed="true"] { color: var(--ink); border-color: var(--accent); }
 
 .advanced {
   display: flex;
   flex-wrap: wrap;
   gap: 0.6rem 1rem;
-  background: var(--panel);
+  background: var(--card);
   border: 1px solid var(--line);
   border-radius: 1.2rem;
   padding: 0.7rem 1.1rem;
   margin-bottom: 0.75rem;
 }
+.advanced label { color: var(--ink-dim); font-size: 0.9rem; }
 .advanced input {
   width: 4.5rem;
-  background: var(--panel-2);
+  background: #fff;
   color: var(--ink);
   border: 1px solid var(--line);
   border-radius: 0.5rem;
@@ -134,36 +141,37 @@ button { cursor: pointer; }
   margin-bottom: 1rem;
   border-radius: 1.2rem;
   border: 1px solid var(--line);
-  background: var(--panel);
-  transition: background 0.2s;
+  background: var(--card);
+  box-shadow: 0 2px 10px rgba(40, 30, 50, 0.06);
+  transition: box-shadow 0.2s;
 }
-.status[data-turn="red"]    { background: #6e3a3a; }
-.status[data-turn="blue"]   { background: #335a7d; }
-.status[data-turn="green"]  { background: #3f6d44; }
-.status[data-turn="yellow"] { background: #776127; }
-.status[data-phase="over"]  { background: var(--panel); }
+.status[data-turn="red"]    { box-shadow: inset 5px 0 0 var(--red), 0 2px 10px rgba(40, 30, 50, 0.06); }
+.status[data-turn="blue"]   { box-shadow: inset 5px 0 0 var(--blue), 0 2px 10px rgba(40, 30, 50, 0.06); }
+.status[data-turn="green"]  { box-shadow: inset 5px 0 0 var(--green), 0 2px 10px rgba(40, 30, 50, 0.06); }
+.status[data-turn="yellow"] { box-shadow: inset 5px 0 0 var(--yellow), 0 2px 10px rgba(40, 30, 50, 0.06); }
 
 .turn { display: inline-flex; align-items: center; gap: 0.6rem; font-weight: 700; font-size: clamp(1rem, 3vw, 1.25rem); }
 .dot {
   width: 1.3rem; height: 1.3rem;
   border-radius: 50%;
-  border: 2px solid #fff;
-  box-shadow: 0 0 0 2px #0006;
+  border: 3px solid #fff;
+  box-shadow: 0 0 0 1px rgba(40, 30, 50, 0.18);
 }
-.dot.red { background: #e25757; }
-.dot.blue { background: #4d92d8; }
-.dot.green { background: #5ba85f; }
-.dot.yellow { background: #d8a640; }
-.dot.none { background: #667; }
+.dot.red { background: var(--red); }
+.dot.blue { background: var(--blue); }
+.dot.green { background: var(--green); }
+.dot.yellow { background: var(--yellow); }
+.dot.none { background: #B9B0C4; }
 
 .scores { display: flex; flex-wrap: wrap; gap: 0.4rem 0.8rem; font-size: 0.85rem; color: var(--ink-dim); }
 .score { display: inline-flex; align-items: center; gap: 0.35rem; }
-.score i { width: 0.65rem; height: 0.65rem; border-radius: 50%; display: inline-block; }
+.score i { width: 0.7rem; height: 0.7rem; border-radius: 50%; display: inline-block; border: 2px solid #fff; box-shadow: 0 0 0 1px rgba(40,30,50,.12); }
+.score.out { opacity: 0.4; text-decoration: line-through; }
 .score b { color: var(--ink); font-variant-numeric: tabular-nums; }
-.score.red i { background: #e25757; }
-.score.blue i { background: #4d92d8; }
-.score.green i { background: #5ba85f; }
-.score.yellow i { background: #d8a640; }
+.score.red i { background: var(--red); }
+.score.blue i { background: var(--blue); }
+.score.green i { background: var(--green); }
+.score.yellow i { background: var(--yellow); }
 
 /* ---------- 棋盘（Canvas） ---------- */
 .board-wrap {
@@ -171,7 +179,7 @@ button { cursor: pointer; }
   aspect-ratio: 1 / 1;
   border-radius: 1.4rem;
   overflow: hidden;
-  box-shadow: inset 0 0 24px #0007;
+  background: transparent;
 }
 #board {
   display: block;
@@ -191,29 +199,87 @@ button { cursor: pointer; }
   text-align: center;
   border-radius: 1.2rem;
   border: 1px solid var(--line);
-  background: var(--panel);
+  background: var(--card);
   padding: 0.6rem 1rem;
   font-size: clamp(1rem, 3vw, 1.35rem);
   font-weight: 700;
+  box-shadow: 0 2px 10px rgba(40, 30, 50, 0.06);
 }
-.result:empty { visibility: hidden; }
+.result:empty { visibility: hidden; min-height: 0; padding: 0; border: 0; margin: 0; }
 
 .rules {
   margin-top: 1rem;
   border: 1px solid var(--line);
   border-radius: 1rem;
-  background: var(--panel);
+  background: var(--card);
   padding: 0.7rem 1rem;
   color: var(--ink-dim);
   font-size: 0.9rem;
+  box-shadow: 0 2px 10px rgba(40, 30, 50, 0.06);
 }
 .rules summary { cursor: pointer; color: var(--ink); font-weight: 600; }
 .rules ol { margin: 0.7rem 0 0; padding-left: 1.3rem; }
 .rules li + li { margin-top: 0.3rem; }
 
-@media (max-width: 520px) {
+/* ---------- 布局：手机单列 / 桌面双列 ---------- */
+.cols {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+.col {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  min-width: 0;
+}
+.col--board .status { margin-bottom: 0; }
+.board-wrap { align-self: stretch; }
+.result { margin-top: 0; }
+.rules { margin-top: 0; }
+
+/* 手机：按钮更好点、棋盘尽量大 */
+@media (max-width: 640px) {
+  body { padding: 0.6rem 0.6rem 1.2rem; }
+  .head { margin-bottom: 0.8rem; }
+  .head p { display: none; }
+  .bar { padding: 0.6rem 0.7rem; gap: 0.5rem; }
+  .bar .btn, .bar select { min-height: 42px; }
+  .bar .btn { padding: 0.5rem 0.95rem; }
+  .advanced { padding: 0.6rem 0.7rem; }
+  .advanced input { min-height: 40px; }
+  .status { padding: 0.6rem 0.8rem; }
   .status { justify-content: flex-start; }
   .scores { width: 100%; }
+  .board-wrap { border-radius: 1rem; }
+  .rules { font-size: 0.86rem; }
+}
+
+/* 桌面：左棋盘 + 右控制栏 */
+@media (min-width: 900px) {
+  .app { width: min(100%, 1080px); }
+  .cols {
+    display: grid;
+    grid-template-columns: minmax(320px, 1fr) 340px;
+    gap: 1.4rem;
+    align-items: start;
+  }
+  .col--board { align-items: stretch; }
+  .board-wrap { max-width: min(100%, 70vh); align-self: center; }
+  .col--side { position: sticky; top: 1.2rem; }
+  .head h1 { font-size: clamp(2rem, 3vw, 2.6rem); }
+}
+
+/* 横屏手机：压缩高度 */
+@media (max-height: 520px) and (orientation: landscape) {
+  body { padding: 0.4rem 0.8rem; }
+  .head { display: none; }
+  .board-wrap { max-height: 88vh; }
+}
+
+/* 触屏设备不要 hover 假象 */
+@media (hover: none) {
+  #board { cursor: default; }
 }
 </style>
 </head>
@@ -227,46 +293,52 @@ button { cursor: pointer; }
     <a class="back" href="../">← 返回游戏</a>
   </header>
 
-  <div class="bar">
-    <label for="players">玩家
-      <select id="players">
-        <option value="2">2 人</option>
-        <option value="3">3 人</option>
-        <option value="4">4 人</option>
-      </select>
-    </label>
-    <button class="btn btn--ghost" id="advanced-btn" type="button" aria-pressed="false">高级设置</button>
-    <button class="btn" id="new-game" type="button">开始新游戏</button>
+  <div class="cols">
+    <div class="col col--board">
+      <div class="status" id="status">
+        <div class="turn"><span class="dot red" id="turn-dot"></span><span id="turn-text">红方</span></div>
+        <div class="scores" id="scores"></div>
+      </div>
+
+      <div class="board-wrap" id="board-wrap">
+        <canvas id="board" role="grid" aria-label="智斗棋棋盘，点击己方棋子落子" tabindex="0"></canvas>
+      </div>
+    </div>
+
+    <div class="col col--side">
+      <div class="bar">
+        <label for="players">玩家
+          <select id="players">
+            <option value="2">2 人</option>
+            <option value="3">3 人</option>
+            <option value="4">4 人</option>
+          </select>
+        </label>
+        <button class="btn btn--ghost" id="advanced-btn" type="button" aria-pressed="false">高级设置</button>
+        <button class="btn" id="new-game" type="button">开始新游戏</button>
+      </div>
+
+      <div class="advanced" id="advanced" hidden>
+        <label for="rows">行 <input id="rows" type="number" min="3" max="15" value="6"></label>
+        <label for="cols">列 <input id="cols" type="number" min="3" max="15" value="6"></label>
+        <label for="threshold">分裂阈值 <input id="threshold" type="number" min="2" max="10" value="4"></label>
+      </div>
+
+      <div class="result" id="result" role="status" aria-live="polite"></div>
+
+      <details class="rules">
+        <summary>规则说明</summary>
+        <ol>
+          <li>红方先手，每回合落一子后换手。自己还没有棋子时，点<b>空格</b>放一枚 3 点棋子；之后<b>空格不可再点</b>，只能点<b>己方</b>棋子 +1（点数封顶 4）；<b>对方棋子不可点</b>，只会在分裂时被抢夺。满点棋子也可以点——点了会<b>再次分裂</b>（官方原版行为）。</li>
+          <li>棋子点数达到阈值（默认 4）时<b>分裂</b>：自身消失，向上、下、左、右各送出 1 点。</li>
+          <li>空格得到 1 点新子；己方棋子 +1；敌方棋子<b>先换成己方颜色、再 +1</b>。</li>
+          <li>达到阈值的格子进入扩张队列继续分裂，形成<b>连锁</b>；已经满点的格子再次被击中仍是满点，会<b>重新入队、再次扩张</b>（原版竞态）。</li>
+          <li>棋子被抢光的玩家<b>出局</b>，回合自动跳过；只剩一方时该方获胜。按 <b>R</b> 可随时重开。</li>
+        </ol>
+      </details>
+    </div>
   </div>
 
-  <div class="advanced" id="advanced" hidden>
-    <label for="rows">行 <input id="rows" type="number" min="3" max="15" value="6"></label>
-    <label for="cols">列 <input id="cols" type="number" min="3" max="15" value="6"></label>
-    <label for="threshold">分裂阈值 <input id="threshold" type="number" min="2" max="10" value="4"></label>
-  </div>
-
-  <div class="status" id="status">
-    <div class="turn"><span class="dot red" id="turn-dot"></span><span id="turn-text">红方</span></div>
-    <div class="scores" id="scores"></div>
-  </div>
-
-  <div class="board-wrap" id="board-wrap">
-    <canvas id="board" role="grid" aria-label="智斗棋棋盘，点击己方棋子落子" tabindex="0"></canvas>
-  </div>
-
-  <div class="result" id="result" role="status" aria-live="polite"></div>
-
-  <details class="rules">
-    <summary>规则说明</summary>
-    <ol>
-      <li>开局阶段，每人轮流在任意空格放下一枚 <b>3 点</b>棋子，起始玩家随机。</li>
-      <li>之后每回合只能点击<b>自己颜色</b>的棋子，给它加 1 点。</li>
-      <li>棋子点数达到阈值（默认 4）时<b>分裂</b>：自身消失，向上、下、左、右各送出 1 点。</li>
-      <li>空格得到 1 点新子；己方棋子 +1；敌方棋子<b>先换成己方颜色、再 +1</b>（点数封顶 4）。</li>
-      <li>达到阈值的格子会进入扩张队列继续分裂，形成<b>连锁</b>；已经满点的格子再次被击中仍是满点，会<b>重新入队、再次扩张</b>（原版竞态）。</li>
-      <li>棋盘上所有棋子变成同一种颜色时，该颜色获胜。按 <b>R</b> 可随时重开。</li>
-    </ol>
-  </details>
 </main>
 
 <!-- ============================================================
@@ -284,17 +356,23 @@ button { cursor: pointer; }
   var DIRS = [[-1, 0], [1, 0], [0, -1], [0, 1]];
 
   function createGame(cfg) {
+    var n = cfg.players.length;
+    var placed = [], lost = [];
+    for (var i = 0; i < n; i++) { placed.push(false); lost.push(false); }
     return {
       rows: cfg.rows,
       cols: cfg.cols,
       threshold: cfg.threshold,
       players: cfg.players.slice(),
       board: new Array(cfg.rows * cfg.cols).fill(null),
-      phase: 'setup',
-      setupLeft: cfg.players.length,
-      turn: Math.floor(Math.random() * cfg.players.length),
+      // 官方没有独立的"初始放置阶段"：开局即落子阶段，红方（玩家 1）先手。
+      phase: 'play',
+      turn: 0,
       winner: null,
-      moves: 0
+      moves: 0,
+      // 对应 CollapseController._playersWithFirstPiece / _playersThatLost
+      placed: placed,
+      lost: lost
     };
   }
 
@@ -321,32 +399,60 @@ button { cursor: pointer; }
   }
 
   function winner(g) {
-    var colors = colorsOnBoard(g);
-    return colors.length === 1 ? colors[0] : null;
-  }
-
-  function nextPlayer(g, from) {
-    for (var step = 1; step <= g.players.length; step++) {
-      var i = (from + step) % g.players.length;
-      if (hasPieces(g, g.players[i])) return i;
+    // 官方 BoardIsCompletedByPlayer：棋盘被某一玩家全部占满才算完成。
+    // 任何空格存在都不算结束（否则开局阶段就会误判）。
+    var first = null;
+    for (var i = 0; i < g.board.length; i++) {
+      var cell = g.board[i];
+      if (!cell) return null;
+      if (first === null) first = cell.color;
+      else if (cell.color !== first) return null;
     }
-    return -1;
+    return first;
   }
 
-  function placeInitial(g, r, c) {
-    if (g.phase !== 'setup') return { ok: false, reason: 'phase' };
+  /*
+   * 统一落子 —— 对应 APK 的 OnBoardSpaceTouched(0x17F4C38)：
+   *   空格  → CreateFirstBoardPiece → ConnectPiece(..., 3)  放 3 点棋子
+   *   己方  → UpgradeBoardPiece → UpgradePiece()            +1（封顶）
+   *   敌方  → StealBoardPiece → UpgradeBoardPiece            换色 + 升级
+   * 三条分支最后都汇入 LABEL_21 推进回合，所以 move 成功后由调用方 commitTurn。
+   */
+  function move(g, r, c) {
+    if (g.phase !== 'play') return { ok: false, reason: 'phase' };
     var cell = cellAt(g, r, c);
     if (cell === undefined) return { ok: false, reason: 'bounds' };
-    if (cell !== null) return { ok: false, reason: 'occupied' };
+    var color = g.players[g.turn];
+    var at = indexOf(g, r, c);
+    var work = g.board.slice();
 
-    g.board[indexOf(g, r, c)] = { color: g.players[g.turn], count: 3 };
-    g.setupLeft -= 1;
-    if (g.setupLeft === 0) {
-      g.phase = 'play';
-    } else {
-      g.turn = (g.turn + 1) % g.players.length;
+    if (!cell) {
+      // 空格：只有"还没放过子"的玩家才能放 3 点棋子。
+      // 官方用 _playersWithFirstPiece 记录，已经放过子（或已淘汰）就不能再建新子。
+      if (g.placed[g.turn] || g.lost[g.turn]) return { ok: false, reason: 'no-placement' };
+      work[at] = { color: color, count: 3 };
+      g.moves += 1;
+      g.placed[g.turn] = true;
+      g.board = work;
+      return { ok: true, steps: [] };
     }
-    return { ok: true };
+
+    // 对方的棋子不可点击：抢夺只发生在分裂波及邻格时（ExpandPieceRoutine）。
+    // 输入层也做了同样的过滤，这里是逻辑层兜底。
+    if (cell.color !== color) return { ok: false, reason: 'enemy' };
+
+    // 己方：UpgradePiece 封顶。官方无满格保护——点击满点格升级后仍是满点，
+    // 会再次入队扩张（UpgradeBoardPiece 0x17F3D74：==4 即入队，不复查原值）。
+    work[at] = { color: color, count: cell.count >= g.threshold ? g.threshold : cell.count + 1 };
+    g.moves += 1;
+
+    if (work[at].count === g.threshold) {
+      var result = resolveChain(g, [{ r: r, c: c }], color, work);
+      g.board = result.board;
+      return { ok: true, steps: result.steps };
+    }
+    g.board = work;
+    return { ok: true, steps: [] };
   }
 
   /*
@@ -385,7 +491,7 @@ button { cursor: pointer; }
         var at = indexOf(g, p.r, p.c);
 
         // 注意：== threshold 的判定发生在"入队"时（见下方 wave.push 与
-        // reinforce）。APK 的 ExpandPieceRoutine 一经 StartCoroutine 就不再
+        // move）。APK 的 ExpandPieceRoutine 一经 StartCoroutine 就不再
         // 复查点数，所以这里故意不检查 work[at] —— 这正是原版竞态：
         // 同一个满点格若在连锁中被多次入队，就会在这里被扩张多次。
 
@@ -424,34 +530,34 @@ button { cursor: pointer; }
     return { steps: steps, board: work };
   }
 
-  function reinforce(g, r, c) {
-    if (g.phase !== 'play') return { ok: false, reason: 'phase' };
-    var cell = cellAt(g, r, c);
-    if (!cell) return { ok: false, reason: 'empty' };
-    var color = g.players[g.turn];
-    if (cell.color !== color) return { ok: false, reason: 'foreign' };
-    if (cell.count >= g.threshold) return { ok: false, reason: 'full' };
-
-    var work = g.board.slice();
-    var at = indexOf(g, r, c);
-    work[at] = { color: color, count: cell.count + 1 };  // UpgradePiece: 封顶
-    g.moves += 1;
-
-    if (work[at].count === g.threshold) {
-      var result = resolveChain(g, [{ r: r, c: c }], color, work);
-      g.board = result.board;
-      return { ok: true, steps: result.steps };
-    }
-    g.board = work;
-    return { ok: true, steps: [] };
-  }
-
+  /*
+   * 回合推进 —— 对应 CollapseController.ChangePlayerRoutine(0x17F5248)：
+   *   1. 先判胜负（BoardIsCompletedByPlayer：全盘同色）
+   *   2. 维护 _playersThatLost：已放过子、但现在一个子都没有的玩家判负出局
+   *   3. 换手时跳过已出局的玩家（官方 while(list.Contains(player)) 前进索引）
+   *   4. 只剩一个玩家时，该玩家获胜
+   */
   function commitTurn(g) {
+    var i;
+    for (i = 0; i < g.players.length; i++) {
+      if (!g.lost[i] && g.placed[i] && !hasPieces(g, g.players[i])) g.lost[i] = true;
+    }
+
     var w = winner(g);
     if (w) { g.phase = 'over'; g.winner = w; return; }
-    var next = nextPlayer(g, g.turn);
-    if (next === -1) { g.phase = 'over'; g.winner = null; return; }
-    g.turn = next;
+
+    var aliveIdx = [];
+    for (i = 0; i < g.players.length; i++) if (!g.lost[i]) aliveIdx.push(i);
+    if (aliveIdx.length <= 1) {
+      g.phase = 'over';
+      g.winner = aliveIdx.length === 1 ? g.players[aliveIdx[0]] : null;
+      return;
+    }
+
+    for (var step = 1; step <= g.players.length; step++) {
+      var next = (g.turn + step) % g.players.length;
+      if (!g.lost[next]) { g.turn = next; return; }
+    }
   }
 
   root.StrategicChessLogic = {
@@ -460,10 +566,8 @@ button { cursor: pointer; }
     colorsOnBoard: colorsOnBoard,
     hasPieces: hasPieces,
     winner: winner,
-    nextPlayer: nextPlayer,
-    placeInitial: placeInitial,
+    move: move,
     resolveChain: resolveChain,
-    reinforce: reinforce,
     commitTurn: commitTurn
   };
 })(typeof window !== 'undefined' ? window : this);
@@ -479,16 +583,29 @@ button { cursor: pointer; }
   var L = window.StrategicChessLogic;
   var COLORS = ['red', 'blue', 'green', 'yellow'];
   var NAMES = { red: '红方', blue: '蓝方', green: '绿方', yellow: '黄方' };
-  var BASE = { red: '#e25757', blue: '#4d92d8', green: '#5ba85f', yellow: '#d8a640' };
-  var LIGHT = { red: '#ff9a9a', blue: '#9fd0ff', green: '#a6dc9f', yellow: '#ffe49a' };
+
+  // ── 视觉参数 ─────────────────────────────────────────────────────────────
+  // 棋子色：BoardPiece_{RED,BLUE,GREEN,YELLOW}.m_Color（APK 资源实测）
+  var BASE = { red: '#FF5F57', blue: '#03C2EF', green: '#76CA3D', yellow: '#FFBF2F' };
+  // 网页背景：轮到谁就用谁的颜色（用户要求：网页背景显示轮到方，要鲜亮）
+  // 网页背景：轮到方的淡色调（只做浅浅一层，避免过于鲜艳）
+  var PAGE = { red: '#FFE6E2', blue: '#DBF4FC', green: '#E9F7DC', yellow: '#FFF3D2' };
+  var PAGE_IDLE = '#F4F0EA';
+  // 格子：官方 BoardSpace 色 #FFF7DF（米黄）；棋盘不再画底色，直接透出网页背景
+  var CELL_FILL = '#FFF7DF';
+  // 圆角半径：量自官方圆角方形贴图（5/28、50/256）
+  var CORNER = 0.19;
+  // 高亮：当前玩家的可用格 —— 用棋子同色的鲜亮色调（官方 Highlight 为淡色版，这里取亮调）
+  var HL_ALPHA = 0.30;
+  var HL_ALPHA_HOVER = 0.46;
+
   var SIZES = { 2: [6, 6], 3: [7, 7], 4: [8, 8] };
+  // 点位：Number1~4 的 m_LocalPosition（Unity Y 向上 → Canvas 取反）
   var PIP_LAYOUTS = {
     1: [[0, 0]],
-    2: [[-1, -1], [1, 1]],
-    3: [[-1, -1], [0, 0], [1, 1]],
-    4: [[-1, -1], [1, -1], [-1, 1], [1, 1]],
-    5: [[-1, -1], [1, -1], [0, 0], [-1, 1], [1, 1]],
-    6: [[-1, -1], [1, -1], [-1, 0], [1, 0], [-1, 1], [1, 1]]
+    2: [[-2, 0], [2, 0]],
+    3: [[-2, 1], [2, 1], [0, -2]],
+    4: [[-2, 2], [2, 2], [-2, -2], [2, -2]]
   };
 
   var el = {
@@ -509,9 +626,19 @@ button { cursor: pointer; }
   };
   var ctx = el.canvas.getContext('2d');
 
+  // ── 状态：逻辑真值 / 画面快照 ───────────────────────────────────────────
   var game = null;
-  var busy = false;
+  var view = null;
+  var hoverIndex = -1;
   var geom = { size: 0, gap: 0, ox: 0, oy: 0, w: 0, h: 0 };
+
+  // ── 计算帧：固定 60Hz ──────────────────────────────────────────────────
+  var TICK = 1000 / 60;
+  var acc = 0;
+  var lastTime = 0;
+  var lastFrame = 0;
+  // anim = { phases: [{board, burst?, born?, ticks}], i, t }
+  var anim = null;
 
   function clamp(v, lo, hi) { return Math.min(hi, Math.max(lo, v)); }
 
@@ -530,7 +657,6 @@ button { cursor: pointer; }
     return { rows: rows, cols: cols, threshold: threshold, players: COLORS.slice(0, n) };
   }
 
-  /* 根据容器尺寸和 DPR 计算画布物理像素与格子几何 */
   function layout() {
     if (!game) return;
     var rect = el.wrap.getBoundingClientRect();
@@ -548,8 +674,8 @@ button { cursor: pointer; }
     var unitW = (cssW - pad * 2) / game.cols;
     var unitH = (cssH - pad * 2) / game.rows;
     var size = Math.min(unitW, unitH);
-    var gap = size * 0.10;
-    size -= gap * 0.4;
+    var gap = size * 0.12;
+    size -= gap * 0.6;
 
     var totalW = size * game.cols + gap * (game.cols - 1);
     var totalH = size * game.rows + gap * (game.rows - 1);
@@ -574,53 +700,44 @@ button { cursor: pointer; }
   function isLegal(index, board) {
     if (!game || game.phase === 'over') return false;
     var cell = board[index];
-    if (game.phase === 'setup') return !cell;
-    if (!cell) return false;
-    return cell.color === game.players[game.turn] && cell.count < game.threshold;
+    var t = game.turn;
+    if (!cell) return !game.placed[t] && !game.lost[t];
+    return cell.color === game.players[t];
   }
 
   function drawCell(x, y, size, opts) {
-    var r = Math.max(4, size * 0.14);
-
-    // 底部阴影，模拟立体感
-    roundRect(x, y + size * 0.09, size, size, r);
-    ctx.fillStyle = '#0d161d';
-    ctx.fill();
-
+    var r = size * CORNER;
     roundRect(x, y, size, size, r);
-    ctx.fillStyle = opts.mine ? '#2a3e4c' : (opts.legal ? '#263a48' : '#1d2c37');
+    ctx.fillStyle = CELL_FILL;
     ctx.fill();
-    ctx.lineWidth = Math.max(1.5, size * 0.032);
-    ctx.strokeStyle = opts.legal ? 'rgba(255,255,255,0.45)' : '#344d5e';
-    ctx.stroke();
 
-    if (opts.legal) {
-      roundRect(x + 2, y + 2, size - 4, size - 4, r * 0.8);
-      ctx.lineWidth = Math.max(1, size * 0.02);
-      ctx.strokeStyle = 'rgba(140,135,224,0.9)';
-      ctx.stroke();
+    var tint = opts.hover ? opts.tint : (opts.own ? opts.tint : null);
+    if (tint) {
+      ctx.save();
+      ctx.globalAlpha = opts.hover ? HL_ALPHA_HOVER : HL_ALPHA;
+      roundRect(x, y, size, size, r);
+      ctx.fillStyle = tint;
+      ctx.fill();
+      ctx.restore();
     }
   }
 
   function drawCount(cx, cy, radius, count) {
-    if (count > 6) {
+    if (count > 4) {
       ctx.fillStyle = '#fff';
       ctx.font = '800 ' + Math.round(radius * 1.0) + 'px Bahnschrift, sans-serif';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
-      ctx.shadowColor = 'rgba(0,0,0,0.75)';
-      ctx.shadowBlur = 3;
       ctx.fillText(String(count), cx, cy);
-      ctx.shadowBlur = 0;
       return;
     }
     var pts = PIP_LAYOUTS[count] || [];
-    var pr = Math.max(2, radius * 0.125);
-    var off = radius * 0.42;
+    var pr = Math.max(2, radius * 0.15);
+    var unit = radius * 0.22;
     ctx.fillStyle = '#fff';
     for (var i = 0; i < pts.length; i++) {
       ctx.beginPath();
-      ctx.arc(cx + pts[i][0] * off, cy + pts[i][1] * off, pr, 0, Math.PI * 2);
+      ctx.arc(cx + pts[i][0] * unit, cy + pts[i][1] * unit, pr, 0, Math.PI * 2);
       ctx.fill();
     }
   }
@@ -632,43 +749,21 @@ button { cursor: pointer; }
     ctx.scale(scale, scale);
 
     ctx.beginPath();
-    ctx.arc(0, radius * 0.16, radius * 0.94, 0, Math.PI * 2);
-    ctx.fillStyle = 'rgba(0,0,0,0.35)';
-    ctx.fill();
-
-    var grad = ctx.createRadialGradient(
-      -radius * 0.32, -radius * 0.36, radius * 0.08,
-      0, 0, radius
-    );
-    grad.addColorStop(0, LIGHT[color]);
-    grad.addColorStop(1, BASE[color]);
-    ctx.beginPath();
     ctx.arc(0, 0, radius, 0, Math.PI * 2);
-    ctx.fillStyle = grad;
+    ctx.fillStyle = BASE[color];
     ctx.fill();
-    ctx.lineWidth = Math.max(1.5, radius * 0.11);
-    ctx.strokeStyle = '#fff';
-    ctx.stroke();
 
     drawCount(0, 0, radius, count);
     ctx.restore();
   }
 
-  /* opts: { burst: {index:true}, burstP, born: {index:true}, bornP, interactive } */
   function paint(board, opts) {
     if (!game) return;
     opts = opts || {};
     ctx.clearRect(0, 0, geom.w, geom.h);
 
-    roundRect(1, 1, geom.w - 2, geom.h - 2, Math.max(12, geom.w * 0.03));
-    ctx.fillStyle = '#14212a';
-    ctx.fill();
-    ctx.lineWidth = 1;
-    ctx.strokeStyle = '#31495a';
-    ctx.stroke();
-
-    var mine = game.players[game.turn];
     var step = geom.size + geom.gap;
+    var turnColor = game.players[game.turn];
 
     for (var i = 0; i < game.rows * game.cols; i++) {
       var r = Math.floor(i / game.cols);
@@ -678,143 +773,195 @@ button { cursor: pointer; }
       var cell = board[i];
 
       drawCell(x, y, geom.size, {
-        legal: opts.interactive !== false && isLegal(i, board),
-        mine: !!(opts.interactive !== false && cell && game.phase === 'play' && cell.color === mine)
+        own: opts.interactive !== false && cell && cell.color === turnColor,
+        tint: BASE[turnColor],
+        hover: opts.interactive !== false && i === hoverIndex && isLegal(i, board)
       });
 
       if (!cell) continue;
 
-      var scale = 1;
-      var alpha = 1;
+      var scale = 1, alpha = 1;
       if (opts.burst && opts.burst[i]) {
         var bp = opts.burstP || 0;
-        scale = 1 + 0.28 * Math.sin(Math.PI * bp);
-        alpha = 1 - bp * 0.85;
+        scale = 1 + 0.30 * Math.sin(Math.PI * bp);
+        alpha = 1 - bp * 0.9;
       }
       if (opts.born && opts.born[i]) {
         var q = opts.bornP || 0;
-        scale = q < 0.7 ? (q / 0.7) * 1.12 : 1.12 - ((q - 0.7) / 0.3) * 0.12;
+        scale = q < 0.7 ? (q / 0.7) * 1.15 : 1.15 - ((q - 0.7) / 0.3) * 0.15;
         alpha = Math.min(1, q * 3);
       }
 
       drawPiece(
         x + geom.size / 2, y + geom.size / 2,
-        geom.size * 0.36, cell.color, cell.count,
+        geom.size * 0.385, cell.color, cell.count,
         scale, alpha
       );
     }
+  }
+
+  function setPageBg(color) {
+    document.body.style.backgroundColor = color ? (PAGE[color] || PAGE_IDLE) : PAGE_IDLE;
   }
 
   function syncStatus() {
     var phase = game.phase;
     var color = game.players[game.turn];
     el.status.dataset.phase = phase;
-    el.status.dataset.turn = phase === 'over' ? 'none' : color;
+    el.status.dataset.turn = phase === 'over' ? 'over' : color;
 
     if (phase === 'over') {
       el.dot.className = 'dot ' + (game.winner || 'none');
       el.turn.textContent = game.winner ? NAMES[game.winner] + ' 获胜' : '平局';
     } else {
       el.dot.className = 'dot ' + color;
-      el.turn.textContent = phase === 'setup'
-        ? NAMES[color] + ' · 放置 3 点棋子'
-        : NAMES[color] + ' · 落子';
+      el.turn.textContent = NAMES[color] + ' · 落子';
     }
 
     var html = '';
-    game.players.forEach(function (p) {
+    game.players.forEach(function (p, idx) {
       var count = 0;
       for (var i = 0; i < game.board.length; i++) {
         if (game.board[i] && game.board[i].color === p) count++;
       }
-      html += '<span class="score ' + p + '"><i></i>' + NAMES[p] + ' <b>' + count + '</b></span>';
+      html += '<span class="score ' + p + (game.lost[idx] ? ' out' : '') + '"><i></i>' +
+        NAMES[p] + ' <b>' + count + '</b>' + (game.lost[idx] ? ' (出局)' : '') + '</span>';
     });
-    html += '<span class="score">回合 <b>' + (game.moves + 1) + '</b></span>';
+    html += '<span class="score">回合 <b>' + game.moves + '</b></span>';
     el.scores.innerHTML = html;
 
     el.result.textContent = phase === 'over'
-      ? (game.winner ? '🏆  ' + NAMES[game.winner] + ' 占领全盘，获胜！  🏆' : '无人可落子，本局平局')
+      ? (game.winner ? '🏆  ' + NAMES[game.winner] + ' 获胜  🏆' : '无人可落子，本局平局')
       : '';
-  }
 
-  function animate(duration, drawFn) {
-    return new Promise(function (resolve) {
-      var start = null;
-      function frame(now) {
-        if (start === null) start = now;
-        var p = Math.min(1, (now - start) / duration);
-        drawFn(p);
-        if (p < 1) requestAnimationFrame(frame);
-        else resolve();
-      }
-      requestAnimationFrame(frame);
-    });
+    setPageBg(phase === 'over' ? (game.winner || null) : color);
   }
 
   function indexSet(list) {
     var set = Object.create(null);
-    for (var i = 0; i < list.length; i++) {
-      set[list[i].r * game.cols + list[i].c] = true;
-    }
+    for (var i = 0; i < list.length; i++) set[list[i].r * game.cols + list[i].c] = true;
     return set;
   }
 
-  function playSteps(steps) {
-    return steps.reduce(function (chain, step) {
-      return chain.then(function () {
-        var sources = indexSet(step.sources);
-        var targets = indexSet(step.targets);
-        return animate(150, function (p) {
-          paint(step.before, { burst: sources, burstP: p, interactive: false });
-        }).then(function () {
-          return animate(190, function (p) {
-            paint(step.board, { born: targets, bornP: p, interactive: false });
-          });
-        });
-      });
-    }, Promise.resolve());
+  function buildPhases(preBoard, steps, finalBoard) {
+    var phases = [];
+    steps.forEach(function (step) {
+      phases.push({ board: step.before, burst: indexSet(step.sources), ticks: 8 });
+      phases.push({ board: step.board, born: indexSet(step.targets), ticks: 10 });
+    });
+    phases.push({ board: finalBoard, ticks: 1 });
+    return phases;
   }
 
+  // —— 计算帧：固定 60Hz 推进动画时间轴 ——
+  function stepSim() {
+    if (!anim) return;
+    anim.t += 1;
+    var ph = anim.phases[anim.i];
+    if (anim.t >= ph.ticks) {
+      anim.i += 1;
+      anim.t = 0;
+      if (anim.i >= anim.phases.length) {
+        anim = null;
+        view = game.board.slice();
+      }
+    }
+  }
+
+  // —— 渲染帧：可高于 60Hz，用小数部分插值，画面顺滑 ——
+  function render(alpha) {
+    if (anim) {
+      var ph = anim.phases[anim.i];
+      var p = ph.ticks > 1 ? Math.min(1, (anim.t + alpha) / ph.ticks) : 1;
+      paint(ph.board, { burst: ph.burst, burstP: p, born: ph.born, bornP: p, interactive: false });
+    } else {
+      paint(view, { interactive: true });
+    }
+  }
+
+  function loop(now) {
+    if (!lastTime) lastTime = now;
+    var dt = now - lastTime;
+    lastTime = now;
+    if (dt > 200) dt = 200;      // 切后台回来不要补一大堆帧
+    acc += dt;
+    var guard = 0;
+    while (acc >= TICK && guard++ < 240) {
+      stepSim();
+      acc -= TICK;
+    }
+    lastFrame = now;
+    render(acc / TICK);
+    requestAnimationFrame(loop);
+  }
+
+  // 看门狗：预览面板/后台标签页里 rAF 会被节流甚至暂停，用定时器兜底推进
+  setInterval(function () {
+    var now = performance.now();
+    if (now - lastFrame > 200) {
+      lastTime = now;
+      acc = 0;
+      loop(now);
+    }
+  }, 120);
+
   function newGame() {
-    if (busy) return;
+    if (anim) return;
     game = L.createGame(readConfig());
+    view = game.board.slice();
     el.wrap.style.aspectRatio = game.cols + ' / ' + game.rows;
     layout();
-    paint(game.board, { interactive: true });
+    paint(view, { interactive: true });
     syncStatus();
+    render(0);
     el.canvas.focus({ preventScroll: true });
   }
 
-  el.canvas.addEventListener('click', function (e) {
-    if (busy || !game || game.phase === 'over') return;
+  function cellFromEvent(e) {
     var rect = el.canvas.getBoundingClientRect();
     var x = e.clientX - rect.left - geom.ox;
     var y = e.clientY - rect.top - geom.oy;
     var step = geom.size + geom.gap;
     var c = Math.floor(x / step);
     var r = Math.floor(y / step);
-    if (r < 0 || c < 0 || r >= game.rows || c >= game.cols) return;
-    // 落在格子间隙里则忽略
-    if (x - c * step > geom.size || y - r * step > geom.size) return;
+    if (r < 0 || c < 0 || r >= game.rows || c >= game.cols) return -1;
+    if (x - c * step > geom.size || y - r * step > geom.size) return -1;
+    return r * game.cols + c;
+  }
 
-    if (game.phase === 'setup') {
-      if (!L.placeInitial(game, r, c).ok) return;
-      paint(game.board, { interactive: true });
-      syncStatus();
-      return;
-    }
+  var canHover = window.matchMedia && window.matchMedia('(hover: hover)').matches;
+  if (canHover) {
+    el.canvas.addEventListener('mousemove', function (e) {
+      if (!game || game.phase === 'over' || anim) return;
+      var idx = cellFromEvent(e);
+      if (idx !== hoverIndex) { hoverIndex = idx; }
+    });
+    el.canvas.addEventListener('mouseleave', function () { hoverIndex = -1; });
+  }
 
-    var result = L.reinforce(game, r, c);
+  el.canvas.addEventListener('click', function (e) {
+    if (anim || !game || game.phase === 'over') return;
+    var idx = cellFromEvent(e);
+    if (idx < 0) return;
+    var r = Math.floor(idx / game.cols), c = idx % game.cols;
+
+    var pre = game.board.slice();
+    var result = L.move(game, r, c);
     if (!result.ok) return;
 
-    busy = true;
-    paint(game.board, { interactive: false });
-    playSteps(result.steps).then(function () {
-      L.commitTurn(game);
-      busy = false;
-      paint(game.board, { interactive: true });
-      syncStatus();
-    });
+    // 物理帧：换手 / 淘汰 / 胜负 / 状态栏 / 网页背景 立刻结算
+    L.commitTurn(game);
+    hoverIndex = -1;
+    syncStatus();
+
+    if (!result.steps.length) {
+      view = game.board.slice();
+      render(0);
+      return;
+    }
+    anim = { phases: buildPhases(pre, result.steps, game.board), i: 0, t: 0 };
+    view = pre;
+    render(0);
   });
 
   el.newGame.addEventListener('click', newGame);
@@ -831,13 +978,24 @@ button { cursor: pointer; }
     newGame();
   });
 
-  window.addEventListener('resize', function () {
-    if (!game || busy) return;
+  function relayout() {
+    if (!game) return;
     layout();
-    paint(game.board, { interactive: true });
+    render(0);
+  }
+  window.addEventListener('resize', relayout);
+  window.addEventListener('orientationchange', function () { setTimeout(relayout, 120); });
+  if (window.ResizeObserver) {
+    var ro = new ResizeObserver(function () { relayout(); });
+    ro.observe(el.wrap);
+  }
+
+  document.addEventListener('visibilitychange', function () {
+    if (!document.hidden) { lastFrame = 0; }
   });
 
   newGame();
+  requestAnimationFrame(loop);
 })();
 </script>
 </body>
