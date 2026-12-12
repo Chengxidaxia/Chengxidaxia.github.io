@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>JM 线路 · 城西大侠</title>
-<meta name="description" content="JM-WebUI 与 JMComic3 的 Netlify / Vercel 线路汇总，每组线路 1 为主域名。">
+<meta name="description" content="JM-WebUI、JMComic3 与 JM-Web 的 Netlify / Vercel / Cloudflare 线路汇总，每组线路 1 为主域名。">
 <meta name="theme-color" content="#F0EEEA">
 <link rel="icon" href="../assets/pack.png" type="image/png">
 <link rel="apple-touch-icon" href="../assets/pack.png">
@@ -38,16 +38,16 @@
       </nav>
       <p class="eyebrow">Mirror List</p>
       <h1 class="hero__title">JM Comic</h1>
-      <p class="hero__lede">JM-WebUI 与 JMComic3 的 Netlify / Vercel 线路都在这里。<strong>每组线路 1 是主域名</strong>，建议优先用。</p>
+      <p class="hero__lede">JM-WebUI、JMComic3 与 JM-Web 的 Netlify / Vercel / Cloudflare 线路都在这里。<strong>每组线路 1 是主域名</strong>，建议优先用。</p>
     </div>
   </section>
 
   <section class="section">
     <div class="container">
       <div class="meta-bar">
-        <span>共 <b>4</b> 组服务</span>
+        <span>共 <b>6</b> 组服务</span>
         <span>线路 1 = <b>主域名</b></span>
-        <span>Netlify <b>2</b> 组 · Vercel <b>2</b> 组</span>
+        <span>Netlify <b>2</b> · Vercel <b>2</b> · Cloudflare <b>2</b></span>
       </div>
 
       <div class="section-head">
@@ -174,10 +174,70 @@
           </div>
         </article>
 
+        <!-- 05 · JM-Web @ Cloudflare 分流 1 -->
+        <article class="jm-group">
+          <header class="jm-group__head">
+            <h2 class="jm-group__title">JM-Web</h2>
+            <span class="tag">Cloudflare</span>
+            <span class="jm-group__host">分流 1 · 3 条线路 + 备用</span>
+          </header>
+          <div class="jm-lines">
+            <a class="jm-line jm-line--main" href="https://1.jm.dx0.cc.cd/" target="_blank" rel="noopener noreferrer">
+              <span class="jm-line__no">01</span>
+              <span class="jm-line__url">1.jm.dx0.cc.cd</span>
+              <span class="jm-line__badge">主域名</span>
+              <span class="jm-line__arrow" aria-hidden="true">↗</span>
+            </a>
+            <a class="jm-line" href="https://1.jmcomic.dx0.cc.cd/" target="_blank" rel="noopener noreferrer">
+              <span class="jm-line__no">02</span>
+              <span class="jm-line__url">1.jmcomic.dx0.cc.cd</span>
+              <span class="jm-line__arrow" aria-hidden="true">↗</span>
+            </a>
+            <a class="jm-line" href="https://1.18comic.dx0.cc.cd/" target="_blank" rel="noopener noreferrer">
+              <span class="jm-line__no">03</span>
+              <span class="jm-line__url">1.18comic.dx0.cc.cd</span>
+              <span class="jm-line__arrow" aria-hidden="true">↗</span>
+            </a>
+          </div>
+          <a class="jm-fallback" href="https://jmcomic-web-1.3977216899.workers.dev/" target="_blank" rel="noopener noreferrer">
+            <span>备用地址 · jmcomic-web-1.3977216899.workers.dev</span><span aria-hidden="true">↗</span>
+          </a>
+        </article>
+
+        <!-- 06 · JM-Web @ Cloudflare 分流 2 -->
+        <article class="jm-group">
+          <header class="jm-group__head">
+            <h2 class="jm-group__title">JM-Web</h2>
+            <span class="tag">Cloudflare</span>
+            <span class="jm-group__host">分流 2 · 3 条线路 + 备用</span>
+          </header>
+          <div class="jm-lines">
+            <a class="jm-line jm-line--main" href="https://2.jm.dx0.cc.cd/" target="_blank" rel="noopener noreferrer">
+              <span class="jm-line__no">01</span>
+              <span class="jm-line__url">2.jm.dx0.cc.cd</span>
+              <span class="jm-line__badge">主域名</span>
+              <span class="jm-line__arrow" aria-hidden="true">↗</span>
+            </a>
+            <a class="jm-line" href="https://2.jmcomic.dx0.cc.cd/" target="_blank" rel="noopener noreferrer">
+              <span class="jm-line__no">02</span>
+              <span class="jm-line__url">2.jmcomic.dx0.cc.cd</span>
+              <span class="jm-line__arrow" aria-hidden="true">↗</span>
+            </a>
+            <a class="jm-line" href="https://2.18comic.dx0.cc.cd/" target="_blank" rel="noopener noreferrer">
+              <span class="jm-line__no">03</span>
+              <span class="jm-line__url">2.18comic.dx0.cc.cd</span>
+              <span class="jm-line__arrow" aria-hidden="true">↗</span>
+            </a>
+          </div>
+          <a class="jm-fallback" href="https://jmcomic-web-2.3977216899.workers.dev/" target="_blank" rel="noopener noreferrer">
+            <span>备用地址 · jmcomic-web-2.3977216899.workers.dev</span><span aria-hidden="true">↗</span>
+          </a>
+        </article>
+
       </div>
 
       <p class="note" style="margin-top:1.6rem">
-        线路 1 是各组的<strong>主域名</strong>；打不开时再试其他线路。Netlify 两组各带一个备用地址，放在对应卡片的底部。
+        线路 1 是各组的<strong>主域名</strong>；打不开时再试其他线路。Netlify、Cloudflare 各两组带备用地址，放在对应卡片的底部。
       </p>
     </div>
   </section>
