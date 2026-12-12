@@ -572,16 +572,143 @@ code {
   .cards--two { grid-template-columns: 1fr 1fr; }
 }
 
-/* 首页 5 张卡：上排 2 张宽卡 + 下排 3 张小卡，刚好填满不剩空位 */
+/* 首页 6 张卡：上排 2 张宽卡 + 下排 4 张小卡，刚好填满不剩空位 */
 @media (min-width: 981px) {
-  .cards--5 { grid-template-columns: repeat(6, 1fr); }
-  .cards--5 > :nth-child(-n + 2) { grid-column: span 3; }
-  .cards--5 > :nth-child(n + 3) { grid-column: span 2; }
+  .cards--index { grid-template-columns: repeat(8, 1fr); }
+  .cards--index > :nth-child(-n + 2) { grid-column: span 4; }
+  .cards--index > :nth-child(n + 3) { grid-column: span 2; }
 }
 
 @media (min-width: 721px) and (max-width: 980px) {
-  .cards--5 { grid-template-columns: 1fr 1fr; }
-  .cards--5 > :last-child { grid-column: span 2; }
+  .cards--index { grid-template-columns: 1fr 1fr; }
+}
+
+/* ---------- JM 线路页 ---------- */
+
+.jm-groups {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+  gap: 1.1rem;
+}
+
+.jm-group {
+  padding: 1.4rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--card);
+}
+
+.jm-group__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.55rem;
+  margin-bottom: 1rem;
+  padding-bottom: 0.9rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.jm-group__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.22rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+
+.jm-group__host {
+  flex: 1 1 auto;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--ink-3);
+}
+
+.jm-lines {
+  display: grid;
+  gap: 0.55rem;
+}
+
+.jm-line {
+  display: grid;
+  grid-template-columns: 26px minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.66rem 0.8rem;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  background: rgba(29, 27, 34, 0.035);
+  color: inherit;
+  text-decoration: none;
+  transition: transform 0.2s var(--ease), background-color 0.2s var(--ease),
+    border-color 0.2s var(--ease);
+}
+
+.jm-line:hover {
+  color: inherit;
+  background: var(--violet-soft);
+  border-color: rgba(90, 86, 178, 0.28);
+  transform: translateX(2px);
+}
+
+.jm-line--main { background: rgba(90, 86, 178, 0.08); }
+
+.jm-line__no {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--ink-3);
+}
+
+.jm-line__url {
+  min-width: 0;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+.jm-line__mark {
+  padding: 0.14rem 0.48rem;
+  border-radius: 5px;
+  background: var(--violet);
+  color: #fff;
+  font-family: var(--font-sans);
+  font-size: 0.64rem;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+}
+
+.jm-line__arrow {
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  color: var(--violet);
+}
+
+.jm-fallback {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.8rem;
+  margin-top: 0.9rem;
+  padding-top: 0.85rem;
+  border-top: 1px dashed var(--line-strong);
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--ink-2);
+}
+
+.jm-fallback strong {
+  font-family: var(--font-sans);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--ink-3);
+}
+
+.jm-fallback span:last-child {
+  overflow-wrap: anywhere;
+  text-align: right;
+  color: var(--violet);
 }
 
 /* ---------- 信息条 ---------- */
