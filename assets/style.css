@@ -583,6 +583,11 @@ code {
   .cards--index { grid-template-columns: 1fr 1fr; }
 }
 
+/* 首页工具站 3 张卡（桌面一排 3 张） */
+@media (min-width: 861px) {
+  .cards--tools { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
 /* ---------- JM 线路页 ---------- */
 
 .jm-groups {
