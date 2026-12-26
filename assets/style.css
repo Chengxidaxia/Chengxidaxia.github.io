@@ -583,10 +583,10 @@ code {
   .cards--index { grid-template-columns: 1fr 1fr; }
 }
 
-/* 首页工具站 5 张卡（桌面：上排 3 张 + 下排 2 张，刚好填满） */
+/* 首页工具站 7 张卡（桌面：上排 3 张 + 下排 4 张，刚好填满） */
 @media (min-width: 861px) {
-  .cards--tools { grid-template-columns: repeat(6, 1fr); }
-  .cards--tools > :nth-child(-n + 3) { grid-column: span 2; }
+  .cards--tools { grid-template-columns: repeat(12, 1fr); }
+  .cards--tools > :nth-child(-n + 3) { grid-column: span 4; }
   .cards--tools > :nth-child(n + 4) { grid-column: span 3; }
 }
 
