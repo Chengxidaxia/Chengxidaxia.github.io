@@ -583,11 +583,53 @@ code {
   .cards--index { grid-template-columns: 1fr 1fr; }
 }
 
-/* 首页工具站 7 张卡（桌面：上排 3 张 + 下排 4 张，刚好填满） */
+/* 首页工具站 5 张卡（桌面：上排 3 张 + 下排 2 张，刚好填满） */
 @media (min-width: 861px) {
-  .cards--tools { grid-template-columns: repeat(12, 1fr); }
-  .cards--tools > :nth-child(-n + 3) { grid-column: span 4; }
+  .cards--tools { grid-template-columns: repeat(6, 1fr); }
+  .cards--tools > :nth-child(-n + 3) { grid-column: span 2; }
   .cards--tools > :nth-child(n + 4) { grid-column: span 3; }
+}
+
+/* 卡片底部：主链接 + 右侧备用链接 */
+.card__foot--split {
+  justify-content: space-between;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+
+.card__main {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: inherit;
+  text-decoration: none;
+}
+
+.card__main::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.card__backup {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.08rem 0.5rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  font-size: 0.68rem;
+  color: var(--ink-3);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color 0.2s var(--ease), border-color 0.2s var(--ease);
+}
+
+.card__backup:hover {
+  color: var(--violet);
+  border-color: rgba(90, 86, 178, 0.5);
 }
 
 /* ---------- JM 线路页 ---------- */
